@@ -1,0 +1,845 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Prakash Academy Aviator</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        html, body {
+            width: 100%;
+            min-height: 100dvh;
+            background: radial-gradient(circle at top, #1b1145 0%, #0d0f2b 50%, #070818 100%);
+            color: #fff;
+            overflow-x: hidden;
+        }
+
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+        }
+
+        /* Animated Space Background Container */
+        .space-bg {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            overflow: hidden;
+            z-index: 0;
+        }
+
+        .stars-layer {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 200%;
+            background-repeat: repeat;
+            animation-timing-function: linear;
+            animation-iteration-count: infinite;
+        }
+
+        .stars-1 {
+            background-image:
+                radial-gradient(2px 2px at 20px 30px, #ffffff, rgba(0,0,0,0)),
+                radial-gradient(1.5px 1.5px at 80px 120px, #93c5fd, rgba(0,0,0,0)),
+                radial-gradient(2px 2px at 150px 70px, #e9d5ff, rgba(0,0,0,0)),
+                radial-gradient(1.5px 1.5px at 220px 190px, #ffffff, rgba(0,0,0,0)),
+                radial-gradient(2px 2px at 300px 50px, #60a5fa, rgba(0,0,0,0));
+            background-size: 320px 240px;
+            opacity: 0.65;
+            animation: moveSpace 28s linear infinite;
+        }
+
+        .stars-2 {
+            background-image:
+                radial-gradient(2.5px 2.5px at 40px 80px, #ffffff, rgba(0,0,0,0)),
+                radial-gradient(2.5px 2.5px at 160px 140px, #60d5ff, rgba(0,0,0,0)),
+                radial-gradient(3px 3px at 260px 40px, #e879f9, rgba(0,0,0,0)),
+                radial-gradient(2.5px 2.5px at 110px 210px, #ffffff, rgba(0,0,0,0));
+            background-size: 380px 300px;
+            opacity: 0.8;
+            animation: moveSpace 16s linear infinite, twinkle 3s ease-in-out infinite alternate;
+        }
+
+        .stars-3 {
+            background-image:
+                radial-gradient(3px 3px at 90px 50px, #ffffff, rgba(0,0,0,0)),
+                radial-gradient(3.5px 3.5px at 240px 180px, #38bdf8, rgba(0,0,0,0)),
+                radial-gradient(3px 3px at 340px 110px, #f0abfc, rgba(0,0,0,0));
+            background-size: 450px 360px;
+            opacity: 0.85;
+            animation: moveSpace 10s linear infinite;
+        }
+
+        @keyframes moveSpace {
+            0% { transform: translateY(0); }
+            100% { transform: translateY(-50%); }
+        }
+
+        @keyframes twinkle {
+            0% { opacity: 0.45; }
+            100% { opacity: 0.9; }
+        }
+
+        /* --- HAMBURGER MENU ICON --- */
+        .menu-toggle-btn {
+            position: fixed;
+            top: 16px;
+            right: 16px;
+            width: 48px;
+            height: 48px;
+            background: rgba(16, 17, 22, 0.9);
+            border: 2.5px solid #00a8ff;
+            border-radius: 12px;
+            color: #60d5ff;
+            font-size: 24px;
+            display: none;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+            z-index: 50;
+            box-shadow: 0 0 16px rgba(0, 168, 255, 0.55);
+            transition: transform 0.15s;
+        }
+
+        .menu-toggle-btn:active {
+            transform: scale(0.92);
+        }
+
+        /* --- SLIDE-OUT MENU DRAWER --- */
+        .menu-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(5, 6, 18, 0.78);
+            backdrop-filter: blur(5px);
+            display: none;
+            z-index: 90;
+        }
+
+        .side-menu {
+            position: fixed;
+            top: 0;
+            right: -300px;
+            width: 280px;
+            max-width: 82vw;
+            height: 100%;
+            background: #0d1024;
+            border-left: 2.5px solid #00a8ff;
+            box-shadow: -8px 0 28px rgba(0, 168, 255, 0.4);
+            z-index: 95;
+            padding: 28px 22px;
+            display: flex;
+            flex-direction: column;
+            transition: right 0.3s ease-in-out;
+        }
+
+        .side-menu.open {
+            right: 0;
+        }
+
+        .menu-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 28px;
+            padding-bottom: 14px;
+            border-bottom: 1px solid rgba(96, 213, 255, 0.25);
+        }
+
+        .menu-header-title {
+            font-size: 22px;
+            font-weight: 800;
+            color: #e81cff;
+            text-shadow: 0 0 10px rgba(232, 28, 255, 0.7);
+        }
+
+        .close-menu-btn {
+            background: none;
+            border: none;
+            color: #ff6b81;
+            font-size: 26px;
+            cursor: pointer;
+        }
+
+        .user-profile-box {
+            background: rgba(0, 168, 255, 0.14);
+            border: 2px solid #00a8ff;
+            border-radius: 14px;
+            padding: 20px 16px;
+            text-align: center;
+            margin-bottom: 24px;
+        }
+
+        .user-avatar {
+            width: 64px;
+            height: 64px;
+            margin: 0 auto 12px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #008cff, #e81cff);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 30px;
+            color: #fff;
+            box-shadow: 0 0 18px rgba(232, 28, 255, 0.55);
+        }
+
+        .profile-label {
+            font-size: 13px;
+            color: #93c5fd;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 6px;
+        }
+
+        .profile-username {
+            font-size: 22px;
+            font-weight: 800;
+            color: #ffffff;
+            text-shadow: 0 0 10px rgba(41, 182, 246, 0.7);
+            word-break: break-word;
+        }
+
+        .menu-signout-btn {
+            width: 100%;
+            padding: 14px;
+            background: linear-gradient(135deg, #ff2e55, #c81d4e);
+            border: none;
+            border-radius: 12px;
+            color: #fff;
+            font-size: 18px;
+            font-weight: 700;
+            cursor: pointer;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+            box-shadow: 0 0 16px rgba(255, 46, 85, 0.55);
+            margin-top: auto;
+        }
+
+        /* --- MAIN APP CONTAINER (FULL & RESPONSIVE) --- */
+        .app-container {
+            width: 100%;
+            max-width: 540px;
+            min-height: 100dvh;
+            padding: 36px 20px 30px;
+            position: relative;
+            z-index: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* Main Title */
+        .title {
+            font-size: clamp(28px, 7.2vw, 38px);
+            font-weight: 900;
+            text-align: center;
+            color: #e81cff;
+            text-shadow:
+                0 0 12px rgba(232, 28, 255, 0.85),
+                0 0 28px rgba(180, 0, 255, 0.65);
+            margin-bottom: 26px;
+            letter-spacing: 0.5px;
+            line-height: 1.2;
+        }
+
+        /* --- LOGIN SECTION --- */
+        .login-card {
+            width: 100%;
+            background: rgba(10, 12, 25, 0.9);
+            border: 2.5px solid #00a8ff;
+            border-radius: 20px;
+            padding: 30px 22px;
+            box-shadow: 0 0 26px rgba(0, 168, 255, 0.45), inset 0 0 14px rgba(0, 168, 255, 0.15);
+            backdrop-filter: blur(6px);
+            text-align: center;
+        }
+
+        .login-subtitle {
+            font-size: 15px;
+            color: #93c5fd;
+            margin-bottom: 22px;
+            line-height: 1.5;
+        }
+
+        .form-group {
+            margin-bottom: 18px;
+            text-align: left;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 14px;
+            font-weight: 700;
+            color: #60d5ff;
+            margin-bottom: 8px;
+        }
+
+        .login-input {
+            width: 100%;
+            background: #0d101d;
+            border: 2px solid #2b4570;
+            border-radius: 12px;
+            padding: 14px 16px;
+            color: #ffffff;
+            font-size: 17px;
+            outline: none;
+            transition: 0.3s;
+        }
+
+        .login-input:focus {
+            border-color: #00d2ff;
+            box-shadow: 0 0 14px rgba(0, 210, 255, 0.55);
+        }
+
+        .login-btn {
+            width: 100%;
+            padding: 16px;
+            margin-top: 10px;
+            background: linear-gradient(135deg, #008cff, #7c3aed);
+            border: none;
+            border-radius: 14px;
+            color: #fff;
+            font-size: 20px;
+            font-weight: 800;
+            letter-spacing: 1.2px;
+            cursor: pointer;
+            box-shadow: 0 0 20px rgba(0, 140, 255, 0.65);
+            transition: transform 0.15s;
+        }
+
+        .login-btn:active {
+            transform: scale(0.97);
+        }
+
+        /* --- ERROR MODAL CARD --- */
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(5, 6, 18, 0.88);
+            backdrop-filter: blur(6px);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 100;
+            padding: 20px;
+        }
+
+        .error-card {
+            width: 100%;
+            max-width: 380px;
+            background: #101223;
+            border: 2.5px solid #ff2e55;
+            border-radius: 20px;
+            padding: 28px 22px;
+            text-align: center;
+            box-shadow: 0 0 32px rgba(255, 46, 85, 0.65);
+            animation: popIn 0.25s ease-out;
+        }
+
+        @keyframes popIn {
+            from { transform: scale(0.85); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+
+        .error-icon {
+            font-size: 52px;
+            color: #ff2e55;
+            margin-bottom: 14px;
+            text-shadow: 0 0 14px rgba(255, 46, 85, 0.75);
+        }
+
+        .error-title {
+            font-size: 22px;
+            font-weight: 800;
+            color: #ff6b81;
+            margin-bottom: 12px;
+        }
+
+        .error-desc {
+            font-size: 15px;
+            color: #e5e7eb;
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+
+        .admin-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            width: 100%;
+            padding: 14px;
+            background: linear-gradient(135deg, #25d366, #128c7e);
+            color: #fff;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 15px;
+            border-radius: 12px;
+            margin-bottom: 12px;
+            box-shadow: 0 0 16px rgba(37, 211, 102, 0.55);
+        }
+
+        .close-modal-btn {
+            width: 100%;
+            padding: 12px;
+            background: transparent;
+            border: 1.5px solid #6b7280;
+            color: #e5e7eb;
+            border-radius: 12px;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        /* --- MAIN APP SECTION --- */
+        #mainApp {
+            display: none;
+            width: 100%;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .input-wrapper {
+            width: 100%;
+            margin-bottom: 24px;
+            background: rgba(10, 12, 25, 0.9);
+            border: 2.5px solid #00a8ff;
+            border-radius: 16px;
+            padding: 16px 18px;
+            box-shadow: 0 0 18px rgba(0, 168, 255, 0.4), inset 0 0 12px rgba(0, 168, 255, 0.15);
+            text-align: center;
+            backdrop-filter: blur(4px);
+        }
+
+        .input-label {
+            display: block;
+            font-size: clamp(13px, 3.6vw, 15px);
+            font-weight: 800;
+            color: #60d5ff;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+            letter-spacing: 0.6px;
+        }
+
+        .odd-input {
+            width: 100%;
+            background: #0d101d;
+            border: 2px solid #2b4570;
+            border-radius: 12px;
+            padding: 13px 16px;
+            color: #ffffff;
+            font-size: 20px;
+            font-weight: 700;
+            text-align: center;
+            outline: none;
+            transition: 0.3s;
+        }
+
+        .odd-input:focus {
+            border-color: #00d2ff;
+            box-shadow: 0 0 14px rgba(0, 210, 255, 0.55);
+        }
+
+        .odd-input::placeholder {
+            color: #9ca3af;
+            font-size: 16px;
+            font-weight: 500;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+            width: 100%;
+            margin-bottom: 30px;
+        }
+
+        .card {
+            background: rgba(16, 17, 22, 0.92);
+            border: 2.5px solid #008cff;
+            border-radius: 18px;
+            padding: 24px 12px;
+            text-align: center;
+            box-shadow:
+                0 0 18px rgba(0, 140, 255, 0.55),
+                inset 0 0 12px rgba(0, 140, 255, 0.22);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            min-height: 155px;
+            backdrop-filter: blur(4px);
+        }
+
+        .card-label {
+            font-size: 14px;
+            font-weight: 800;
+            color: #e5e7eb;
+            letter-spacing: 1.2px;
+            margin-bottom: 5px;
+            text-transform: uppercase;
+        }
+
+        .odd-value {
+            font-size: clamp(22px, 5.8vw, 28px);
+            font-weight: 900;
+            margin-bottom: 14px;
+            color: #ff9f1c;
+            text-shadow: 0 0 12px rgba(255, 159, 28, 0.8);
+        }
+
+        .odd-value.ready {
+            color: #29b6f6;
+            text-shadow: 0 0 14px rgba(41, 182, 246, 0.9);
+        }
+
+        .time-value {
+            font-size: clamp(18px, 4.8vw, 22px);
+            font-weight: 800;
+            color: #ff9f1c;
+            text-shadow: 0 0 12px rgba(255, 159, 28, 0.8);
+        }
+
+        .time-value.ready {
+            color: #29b6f6;
+            text-shadow: 0 0 12px rgba(41, 182, 246, 0.85);
+        }
+
+        .generate-btn {
+            width: 88%;
+            padding: 20px 20px;
+            background: #0a0a0c;
+            border: 3.5px solid #ff2e55;
+            border-radius: 16px;
+            color: #ff2e55;
+            font-size: clamp(26px, 7vw, 34px);
+            font-weight: 900;
+            letter-spacing: 2.5px;
+            cursor: pointer;
+            text-transform: uppercase;
+            box-shadow:
+                0 0 24px rgba(255, 46, 85, 0.75),
+                inset 0 0 14px rgba(255, 46, 85, 0.25);
+            transition: transform 0.15s, box-shadow 0.2s;
+            margin-bottom: 26px;
+        }
+
+        .generate-btn:hover {
+            box-shadow:
+                0 0 32px rgba(255, 46, 85, 0.95),
+                inset 0 0 16px rgba(255, 46, 85, 0.45);
+        }
+
+        .generate-btn:active {
+            transform: scale(0.96);
+        }
+
+        .signout-btn {
+            padding: 13px 32px;
+            background: linear-gradient(135deg, #00d2d3, #01a3a4);
+            border: none;
+            border-radius: 12px;
+            color: #0b1b3b;
+            font-size: 18px;
+            font-weight: 800;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            box-shadow: 0 0 22px rgba(0, 210, 211, 0.75);
+            margin-bottom: 26px;
+            transition: transform 0.15s;
+        }
+
+        .signout-btn:active {
+            transform: scale(0.95);
+        }
+
+        .social-row {
+            display: flex;
+            gap: 16px;
+            justify-content: center;
+            margin-top: 8px;
+        }
+
+        .social-icon {
+            width: 52px;
+            height: 52px;
+            border-radius: 10px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: #fff;
+            font-size: 26px;
+            text-decoration: none;
+            transition: transform 0.2s;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.45);
+        }
+
+        .social-icon:hover {
+            transform: translateY(-3px);
+        }
+
+        .fb { background: #1877f2; }
+        .wa { background: #25d366; }
+        .yt { background: #ff0000; }
+        .tg { background: #0088cc; }
+
+        .error-msg {
+            color: #ff6b6b;
+            font-size: 13px;
+            margin-top: 8px;
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <!-- Animated Space Background -->
+    <div class="space-bg">
+        <div class="stars-layer stars-1"></div>
+        <div class="stars-layer stars-2"></div>
+        <div class="stars-layer stars-3"></div>
+    </div>
+
+    <!-- HAMBURGER MENU ICON (Visible after login) -->
+    <button id="menuToggleBtn" class="menu-toggle-btn" onclick="openSideMenu()" aria-label="Menu">
+        <i class="fa-solid fa-bars"></i>
+    </button>
+
+    <!-- SIDE MENU DRAWER -->
+    <div id="menuOverlay" class="menu-overlay" onclick="closeSideMenu()"></div>
+    <div id="sideMenu" class="side-menu">
+        <div class="menu-header">
+            <span class="menu-header-title">Menu</span>
+            <button class="close-menu-btn" onclick="closeSideMenu()" aria-label="Close">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+        </div>
+
+        <div class="user-profile-box">
+            <div class="user-avatar">
+                <i class="fa-solid fa-user"></i>
+            </div>
+            <div class="profile-label">Logged in Username</div>
+            <div id="displayUsername" class="profile-username">---</div>
+        </div>
+
+        <button class="menu-signout-btn" onclick="signOutApp()">
+            <i class="fa-solid fa-right-from-bracket"></i> Sign Out
+        </button>
+    </div>
+
+    <div class="app-container">
+        <div class="title">Prakash Academy Aviator</div>
+
+        <!-- 1. LOGIN SCREEN -->
+        <div id="loginScreen" class="login-card">
+            <div class="login-subtitle">Please enter your Username and Password</div>
+            <div class="form-group">
+                <label for="usernameInput">Username</label>
+                <input type="text" id="usernameInput" class="login-input" placeholder="Enter Username">
+            </div>
+            <div class="form-group">
+                <label for="passwordInput">Password</label>
+                <input type="password" id="passwordInput" class="login-input" placeholder="Enter Password">
+            </div>
+            <button class="login-btn" onclick="handleLogin()">LOGIN</button>
+        </div>
+
+        <!-- 2. MAIN APP SCREEN -->
+        <div id="mainApp">
+            <div class="input-wrapper">
+                <label for="biggestOdd" class="input-label">BIGGEST ODD (BIGGEST ODD ON CHART)</label>
+                <input type="number" step="0.01" id="biggestOdd" class="odd-input" placeholder="e.g. 87.25">
+                <div id="errorMsg" class="error-msg">Please enter a valid Odd value!</div>
+            </div>
+
+            <div class="grid">
+                <div class="card">
+                    <div class="card-label">ODD</div>
+                    <div id="odd1" class="odd-value">Pending</div>
+                    <div class="card-label">TIME</div>
+                    <div id="time1" class="time-value">Pending</div>
+                </div>
+                <div class="card">
+                    <div class="card-label">ODD</div>
+                    <div id="odd2" class="odd-value">Pending</div>
+                    <div class="card-label">TIME</div>
+                    <div id="time2" class="time-value">Pending</div>
+                </div>
+                <div class="card">
+                    <div class="card-label">ODD</div>
+                    <div id="odd3" class="odd-value">Pending</div>
+                    <div class="card-label">TIME</div>
+                    <div id="time3" class="time-value">Pending</div>
+                </div>
+                <div class="card">
+                    <div class="card-label">ODD</div>
+                    <div id="odd4" class="odd-value">Pending</div>
+                    <div class="card-label">TIME</div>
+                    <div id="time4" class="time-value">Pending</div>
+                </div>
+            </div>
+
+            <button class="generate-btn" onclick="generateSignals()">GENERATE</button>
+
+            <button class="signout-btn" onclick="signOutApp()">
+                <i class="fa-solid fa-right-from-bracket"></i> Sign Out
+            </button>
+        </div>
+
+        <!-- Social Icons (Working Links) -->
+        <div class="social-row">
+            <a href="https://t.me/+TZd-0mXvFz5lNDg1" target="_blank" class="social-icon fb" aria-label="Facebook">
+                <i class="fa-brands fa-facebook"></i>
+            </a>
+            <a href="https://whatsapp.com/channel/0029VbEXE8S77qVIt9cZVb3w" target="_blank" class="social-icon wa" aria-label="WhatsApp">
+                <i class="fa-brands fa-whatsapp"></i>
+            </a>
+            <a href="https://youtube.com/@gameingprakashsrilanka?si=dAIYgW5ZED3HXp-v" target="_blank" class="social-icon yt" aria-label="YouTube">
+                <i class="fa-brands fa-youtube"></i>
+            </a>
+            <a href="https://t.me/+TZd-0mXvFz5lNDg1" target="_blank" class="social-icon tg" aria-label="Telegram">
+                <i class="fa-brands fa-telegram"></i>
+            </a>
+        </div>
+    </div>
+
+    <!-- WRONG LOGIN ERROR CARD MODAL -->
+    <div id="errorModal" class="modal-overlay">
+        <div class="error-card">
+            <div class="error-icon"><i class="fa-solid fa-circle-exclamation"></i></div>
+            <div class="error-title">Access Denied!</div>
+            <div class="error-desc">
+                The Username or Password you entered is incorrect.<br>
+                To register, please contact <strong>Prakash Academy Admin</strong>.
+            </div>
+            <a href="https://t.me/+TZd-0mXvFz5lNDg1" target="_blank" class="admin-btn">
+                <i class="fa-brands fa-telegram"></i> Contact Prakash Academy Admin
+            </a>
+            <button class="close-modal-btn" onclick="closeErrorModal()">Try Again</button>
+        </div>
+    </div>
+
+    <script>
+        const VALID_USERNAME = "123";
+        const VALID_PASSWORD = "123";
+
+        function handleLogin() {
+            const user = document.getElementById('usernameInput').value.trim();
+            const pass = document.getElementById('passwordInput').value.trim();
+
+            if (user === VALID_USERNAME && pass === VALID_PASSWORD) {
+                document.getElementById('loginScreen').style.display = 'none';
+                document.getElementById('mainApp').style.display = 'flex';
+                document.getElementById('menuToggleBtn').style.display = 'flex';
+                document.getElementById('displayUsername').textContent = user;
+            } else {
+                document.getElementById('errorModal').style.display = 'flex';
+            }
+        }
+
+        function openSideMenu() {
+            document.getElementById('menuOverlay').style.display = 'block';
+            document.getElementById('sideMenu').classList.add('open');
+        }
+
+        function closeSideMenu() {
+            document.getElementById('menuOverlay').style.display = 'none';
+            document.getElementById('sideMenu').classList.remove('open');
+        }
+
+        function closeErrorModal() {
+            document.getElementById('errorModal').style.display = 'none';
+        }
+
+        function signOutApp() {
+            closeSideMenu();
+            document.getElementById('biggestOdd').value = '';
+            document.getElementById('usernameInput').value = '';
+            document.getElementById('passwordInput').value = '';
+            document.getElementById('errorMsg').style.display = 'none';
+            for (let i = 1; i <= 4; i++) {
+                setCardState(i, 'Pending', 'Pending', false);
+            }
+            document.getElementById('mainApp').style.display = 'none';
+            document.getElementById('menuToggleBtn').style.display = 'none';
+            document.getElementById('loginScreen').style.display = 'block';
+        }
+
+        function formatTime(date) {
+            let hours = date.getHours();
+            let minutes = date.getMinutes();
+            const ampm = hours >= 12 ? 'PM' : 'AM';
+            hours = hours % 12;
+            hours = hours ? hours : 12;
+            minutes = minutes < 10 ? '0' + minutes : minutes;
+            return `${hours}:${minutes} ${ampm}`;
+        }
+
+        function setCardState(index, oddText, timeText, isReady) {
+            const oddEl = document.getElementById(`odd${index}`);
+            const timeEl = document.getElementById(`time${index}`);
+
+            oddEl.textContent = oddText;
+            timeEl.textContent = timeText;
+
+            if (isReady) {
+                oddEl.classList.add('ready');
+                timeEl.classList.add('ready');
+            } else {
+                oddEl.classList.remove('ready');
+                timeEl.classList.remove('ready');
+            }
+        }
+
+        function generateSignals() {
+            const inputEl = document.getElementById('biggestOdd');
+            const errorMsg = document.getElementById('errorMsg');
+            const maxOdd = parseFloat(inputEl.value);
+
+            if (isNaN(maxOdd) || maxOdd <= 1) {
+                errorMsg.style.display = 'block';
+                return;
+            }
+            errorMsg.style.display = 'none';
+
+            for (let i = 1; i <= 4; i++) {
+                setCardState(i, 'Pending', 'Pending', false);
+            }
+
+            setTimeout(() => {
+                const now = new Date();
+                let offsetMinutes = 1;
+
+                // Generate odds strictly between 3.00x and 15.00x for all 4 cards
+                for (let i = 1; i <= 4; i++) {
+                    const genOdd = (3 + Math.random() * 12).toFixed(2);
+                    const genTime = new Date(now.getTime() + offsetMinutes * 60000);
+                    setCardState(i, `x${genOdd}`, formatTime(genTime), true);
+                    offsetMinutes += Math.floor(Math.random() * 4) + 2;
+                }
+            }, 600);
+        }
+    </script>
+</body>
+</html>
+
